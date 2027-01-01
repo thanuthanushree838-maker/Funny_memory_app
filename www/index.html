@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kids Learning Adventure</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    width: 130px;
+    height: 45px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+    animation: moveCloud 20s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 60px;
+    height: 60px;
+    left: 20px;
+    bottom: 15px;
+}
+
+.cloud::after {
+    width: 75px;
+    height: 75px;
+    right: 20px;
+    bottom: 10px;
+}
+
+.cloud1 {
+    top: 10%;
+    left: -160px;
+}
+
+.cloud2 {
+    top: 30%;
+    left: -300px;
+    animation-delay: 7s;
+}
+
+.cloud3 {
+    top: 60%;
+    left: -200px;
+    animation-delay: 12s;
+}
+
+@keyframes moveCloud {
+    from {
+        transform: translateX(-200px);
+    }
+    to {
+        transform: translateX(130vw);
+    }
+}
+
+.container {
+    width: 95%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.header h1 {
+    font-size: clamp(30px, 6vw, 60px);
+    text-shadow: 4px 4px #5b4b8a;
+    animation: bounce 2s infinite;
+}
+
+.header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+@keyframes bounce {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 30px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: popIn 0.6s ease;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+.age-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.age-btn {
+    border: none;
+    padding: 25px;
+    border-radius: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+}
+
+.age-btn:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.age1 {
+    background: linear-gradient(135deg,#ff7675,#fd79a8);
+}
+
+.age2 {
+    background: linear-gradient(135deg,#00b894,#00cec9);
+}
+
+.age3 {
+    background: linear-gradient(135deg,#6c5ce7,#a29bfe);
+}
+
+.age4 {
+    background: linear-gradient(135deg,#e17055,#fdcb6e);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-box {
+    background: #fff3cd;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #5b3d00;
+}
+
+.progress-container {
+    width: 100%;
+    height: 18px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#00b894,#55efc4);
+    transition: width 0.5s;
+}
+
+.question {
+    font-size: clamp(25px,5vw,42px);
+    color: #4a3f72;
+    margin: 20px 0;
+    min-height: 70px;
+}
+
+.emoji {
+    font-size: 70px;
+    margin: 10px;
+    animation: floating 2s infinite;
+}
+
+@keyframes floating {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.answer-btn {
+    border: none;
+    padding: 20px;
+    border-radius: 20px;
+    background: #f1f2f6;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 6px 0 #bbb;
+}
+
+.answer-btn:hover {
+    transform: scale(1.05);
+    background: #dfe6e9;
+}
+
+.correct {
+    background: #55efc4 !important;
+    box-shadow: 0 6px 0 #00b894 !important;
+    animation: correctAnim 0.5s;
+}
+
+.wrong {
+    background: #ff7675 !important;
+    box-shadow: 0 6px 0 #d63031 !important;
+    animation: shake 0.5s;
+}
+
+@keyframes correctAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15) rotate(3deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.message {
+    min-height: 40px;
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.explanation {
+    min-height: 30px;
+    margin: 10px auto 0;
+    max-width: 800px;
+    color: #4a3f72;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.next-btn,
+.start-btn,
+.restart-btn {
+    border: none;
+    background: linear-gradient(135deg,#6c5ce7,#a29bfe);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 7px 0 #4834d4;
+    transition: 0.2s;
+}
+
+.next-btn:hover,
+.start-btn:hover,
+.restart-btn:hover {
+    transform: translateY(-4px);
+}
+
+.star {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    animation: starFall 1.2s ease forwards;
+}
+
+@keyframes starFall {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(250px) scale(0);
+        opacity: 0;
+    }
+}
+
+.result-title {
+    font-size: 40px;
+    color: #6c5ce7;
+}
+
+.result-score {
+    font-size: 60px;
+    color: #00b894;
+    margin: 20px;
+}
+
+.trophy {
+    font-size: 100px;
+    animation: trophy 1.5s infinite;
+}
+
+@keyframes trophy {
+    0%,100% {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(5deg) scale(1.1);
+    }
+}
+
+@media(max-width:600px) {
+    .card {
+        padding: 20px 12px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-btn {
+        font-size: 21px;
+        padding: 16px;
+    }
+
+    .game-info {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+</div>
+
+<div class="container">
+
+<header class="header">
+    <h1>🌈 Kids Learning Adventure 🚀</h1>
+    <p>Learn • Play • Think • Win ⭐</p>
+</header>
+
+<section id="ageScreen" class="card">
+    <h2>👋 Welcome Little Explorer!</h2>
+
+    <p style="margin-top:10px;">
+        Choose your age and start your adventure!
+    </p>
+
+    <div class="age-buttons">
+        <button class="age-btn age1" onclick="startGame(1)">
+            🐣<br>
+            Age 4–6
+            <br>
+            <small>Easy Fun</small>
+        </button>
+
+        <button class="age-btn age2" onclick="startGame(2)">
+            🧒<br>
+            Age 7–9
+            <br>
+            <small>Smart Explorer</small>
+        </button>
+
+        <button class="age-btn age3" onclick="startGame(3)">
+            🧑‍🎓<br>
+            Age 10–12
+            <br>
+            <small>Brain Challenge</small>
+        </button>
+
+        <button class="age-btn age4" onclick="startGame(4)">
+            🚀<br>
+            Age 13+
+            <br>
+            <small>Super Brain</small>
+        </button>
+    </div>
+</section>
+
+<section id="gameScreen" class="card hidden">
+    <div class="game-info">
+        <div class="info-box">
+            🏆 Score: <span id="score">0</span>
+        </div>
+
+        <div class="info-box">
+            ⭐ Level: <span id="level">1</span>
+        </div>
+
+        <div class="info-box">
+            ❤️ Lives: <span id="lives">3</span>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div id="progress" class="progress"></div>
+    </div>
+
+    <div id="emoji" class="emoji">🧠</div>
+
+    <div id="question" class="question">
+        Question
+    </div>
+
+    <div id="answers" class="answers"></div>
+
+    <div id="message" class="message"></div>
+
+    <div id="explanation" class="explanation"></div>
+
+    <button id="nextBtn"
+            class="next-btn hidden"
+            onclick="nextQuestion()">
+        Next Question ➡️
+    </button>
+</section>
+
+<section id="resultScreen" class="card hidden">
+    <div class="trophy">🏆</div>
+
+    <h2 class="result-title">
+        Adventure Complete!
+    </h2>
+
+    <div class="result-score">
+        <span id="finalScore">0</span> ⭐
+    </div>
+
+    <p id="resultMessage">
+        Amazing job!
+    </p>
+
+    <button class="restart-btn" onclick="location.reload()">
+        🔄 Play Again
+    </button>
+</section>
+
+</div>
+
+<script>
+let ageGroup = 1;
+let level = 1;
+let score = 0;
+let lives = 3;
+let questionNumber = 0;
+
+const questionsPerLevel = 5;
+const maxLevel = 10;
+
+let currentQuestion;
+
+const easyQuestions = [
+    {
+    
+        emoji:"🍎",
+        question:"Which fruit is red?",
+        answers:["🍎 Apple","🍌 Banana","🍇 Grapes","🥥 Coconut"],
+        correct:0,
+        explanation:"An apple is often red, while bananas are yellow, grapes can be purple or green, and coconuts are brown."
+    },
+    {
+        emoji:"🐶",
+        question:"Which animal says Woof?",
+        answers:["🐱 Cat","🐶 Dog","🐮 Cow","🦁 Lion"],
+        correct:1,
+        explanation:"Dogs make a barking sound that we describe as “woof.”"
+    },
+    {
+        emoji:"☀️",
+        question:"What shines in the daytime?",
+        answers:["🌙 Moon","⭐ Star","☀️ Sun","🌧️ Rain"],
+        correct:2,
+        explanation:"The Sun gives us light and shines during the daytime."
+    },
+    {
+        emoji:"🔢",
+        question:"What comes after 4?",
+        answers:["3","5","7","9"],
+        correct:1,
+        explanation:"When counting forward, 5 comes immediately after 4."
+    },
+    {
+        emoji:"🎨",
+        question:"What color is a banana?",
+        answers:["🔴 Red","🟢 Green","🟡 Yellow","🔵 Blue"],
+        correct:2,
+        explanation:"A ripe banana is usually yellow."
+    },
+    {
+        emoji:"🐟",
+        question:"Where does a fish live?",
+        answers:["🌳 Tree","🌊 Water","🏠 House","☁️ Sky"],
+        correct:1,
+        explanation:"Fish breathe and move in water, such as rivers, lakes, and oceans."
+    },
+    {
+        emoji:"👀",
+        question:"Which body part helps us see?",
+        answers:["👂 Ear","👃 Nose","👀 Eyes","👣 Feet"],
+        correct:2,
+        explanation:"Our eyes help us see colors, shapes, people, and objects."
+    },
+    {
+        emoji:"🐱",
+        question:"Which animal says Meow?",
+        answers:["🐱 Cat","🐶 Dog","🐴 Horse","🐑 Sheep"],
+        correct:0,
+        explanation:"Cats make a sound called a meow."
+    },
+    {
+        emoji:"🔢",
+        question:"How many legs does a dog have?",
+        answers:["2","3","4","6"],
+        correct:2,
+        explanation:"A healthy dog usually has four legs."
+    },
+    {
+        emoji:"🌧️",
+        question:"What do we use to stay dry in the rain?",
+        answers:["☂️ Umbrella","🕶️ Sunglasses","🧢 Cap","🧤 Gloves"],
+        correct:0,
+        explanation:"An umbrella helps protect us from falling rain."
+    },
+    {
+        emoji:"🍌",
+        question:"Which fruit is yellow and long?",
+        answers:["🍎 Apple","🍌 Banana","🍉 Watermelon","🍓 Strawberry"],
+        correct:1,
+        explanation:"A banana is usually yellow and has a long, curved shape."
+    },
+    {
+        emoji:"🌙",
+        question:"What can we often see in the night sky?",
+        answers:["🌙 Moon","🌈 Rainbow","☀️ Sun","🌻 Sunflower"],
+        correct:0,
+        explanation:"The Moon is commonly visible in the night sky."
+    },
+    {
+        emoji:"🔺",
+        question:"How many sides does a triangle have?",
+        answers:["2","3","4","5"],
+        correct:1,
+        explanation:"A triangle has three straight sides."
+    },
+    {
+        emoji:"🦷",
+        question:"What do we use to chew food?",
+        answers:["👂 Ears","🦷 Teeth","👀 Eyes","👃 Nose"],
+        correct:1,
+        explanation:"Teeth break food into smaller pieces so we can swallow it."
+    },
+    {
+        emoji:"🌳",
+        question:"Which part of a plant is usually under the ground?",
+        answers:["Flower","Leaf","Root","Fruit"],
+        correct:2,
+        explanation:"Roots grow under the ground and help hold the plant in place."
+    },
+    {
+        emoji:"🚗",
+        question:"Which vehicle travels on roads?",
+        answers:["🚗 Car","✈️ Airplane","🚢 Ship","🚀 Rocket"],
+        correct:0,
+        explanation:"Cars are designed to travel on roads."
+    },
+    {
+        emoji:"🐄",
+        question:"Which animal gives us milk?",
+        answers:["🐄 Cow","🐯 Tiger","🐍 Snake","🐟 Fish"],
+        correct:0,
+        explanation:"Cows can produce milk that people use as food."
+    },
+    {
+        emoji:"📚",
+        question:"What do we read?",
+        answers:["📚 Books","🥄 Spoons","👟 Shoes","🧸 Toys"],
+        correct:0,
+        explanation:"Books contain words and pictures that we can read."
+    },
+    {
+        emoji:"🔢",
+        question:"What number comes before 10?",
+        answers:["8","9","11","12"],
+        correct:1,
+        explanation:"When counting upward, 9 comes immediately before 10."
+    },
+    {
+        emoji:"🟢",
+        question:"Which color means go at a traffic light?",
+        answers:["🔴 Red","🟡 Yellow","🟢 Green","🔵 Blue"],
+        correct:2,
+        explanation:"Green traffic lights tell vehicles that they may go when it is safe."
+    }
+];
+
+const mediumQuestions = [
+    {
+        emoji:"➕",
+        question:"What is 7 + 5?",
+        answers:["10","11","12","13"],
+        correct:2,
+        explanation:"Adding 7 and 5 gives 12."
+    },
+    {
+        emoji:"➖",
+        question:"What is 15 - 6?",
+        answers:["7","8","9","10"],
+        correct:2,
+        explanation:"Taking 6 away from 15 leaves 9."
+    },
+    {
+        emoji:"🌍",
+        question:"Which planet do we live on?",
+        answers:["Mars","Earth","Jupiter","Venus"],
+        correct:1,
+        explanation:"Earth is the planet where humans, animals, and plants live."
+    },
+    {
+        emoji:"📅",
+        question:"How many days are in a week?",
+        answers:["5","6","7","8"],
+        correct:2,
+        explanation:"A week has seven days: Monday through Sunday."
+    },
+    {
+        emoji:"🐘",
+        question:"Which is the largest land animal?",
+        answers:["Tiger","Elephant","Horse","Dog"],
+        correct:1,
+        explanation:"The elephant is the largest animal that lives on land."
+    },
+    {
+        emoji:"✏️",
+        question:"How many letters are in the word CAT?",
+        answers:["2","3","4","5"],
+        correct:1,
+        explanation:"The word CAT has three letters: C, A, and T."
+    },
+    {
+        emoji:"🌱",
+        question:"What do plants need to grow?",
+        answers:["Water","Plastic","Metal","Glass"],
+        correct:0,
+        explanation:"Plants need water, light, air, and nutrients to grow."
+    },
+    {
+        emoji:"✖️",
+        question:"What is 6 × 4?",
+        answers:["20","24","26","30"],
+        correct:1,
+        explanation:"Multiplication means repeated addition. Six groups of four equal 24."
+    },
+    {
+        emoji:"➗",
+        question:"What is 36 ÷ 6?",
+        answers:["5","6","7","8"],
+        correct:1,
+        explanation:"Six groups of 6 make 36, so 36 divided by 6 equals 6."
+    },
+    {
+        emoji:"🗺️",
+        question:"What is the capital city of France?",
+        answers:["Rome","Paris","Madrid","Berlin"],
+        correct:1,
+        explanation:"Paris is the capital city of France."
+    },
+    {
+        emoji:"💧",
+        question:"At what temperature does water freeze in Celsius?",
+        answers:["0°C","10°C","50°C","100°C"],
+        correct:0,
+        explanation:"Fresh water freezes at 0 degrees Celsius."
+    },
+    {
+        emoji:"🦋",
+        question:"What does a caterpillar become?",
+        answers:["Butterfly","Frog","Fish","Rabbit"],
+        correct:0,
+        explanation:"A caterpillar changes into a butterfly during metamorphosis."
+    },
+    {
+        emoji:"📖",
+        question:"What is the opposite of “early”?",
+        answers:["Fast","Late","Small","Bright"],
+        correct:1,
+        explanation:"The opposite of early is late."
+    },
+    {
+        emoji:"🔺",
+        question:"How many sides does a square have?",
+        answers:["3","4","5","6"],
+        correct:1,
+        explanation:"A square has four equal sides."
+    },
+    {
+        emoji:"🌡️",
+        question:"Which instrument measures temperature?",
+        answers:["Ruler","Thermometer","Compass","Clock"],
+        correct:1,
+        explanation:"A thermometer measures how hot or cold something is."
+    },
+    {
+        emoji:"🧲",
+        question:"Which material is attracted to a magnet?",
+        answers:["Iron","Wood","Paper","Glass"],
+        correct:0,
+        explanation:"Iron is a magnetic material and is attracted to magnets."
+    },
+    {
+        emoji:"🌿",
+        question:"Which gas do plants take in from the air?",
+        answers:["Oxygen","Carbon dioxide","Helium","Hydrogen"],
+        correct:1,
+        explanation:"Plants take in carbon dioxide to help make food during photosynthesis."
+    },
+    {
+        emoji:"⏰",
+        question:"How many minutes are in one hour?",
+        answers:["30","45","60","100"],
+        correct:2,
+        explanation:"One hour contains 60 minutes."
+    },
+    {
+        emoji:"🐝",
+        question:"What do bees make?",
+        answers:["Milk","Honey","Bread","Juice"],
+        correct:1,
+        explanation:"Bees make honey from nectar collected from flowers."
+    },
+    {
+        emoji:"🌎",
+        question:"Which shape is Earth most like?",
+        answers:["Cube","Sphere","Triangle","Flat square"],
+        correct:1,
+        explanation:"Earth is approximately spherical, although it is slightly wider around the middle."
+    }
+];
+
+const hardQuestions = [
+    {
+        emoji:"🧮",
+        question:"What is 12 × 4?",
+        answers:["36","42","48","52"],
+        correct:2,
+        explanation:"Twelve multiplied by four equals 48."
+    },
+    {
+        emoji:"🧮",
+        question:"What is 81 ÷ 9?",
+        answers:["7","8","9","10"],
+        correct:2,
+        explanation:"Nine groups of 9 equal 81, so the answer is 9."
+    },
+    {
+        emoji:"🌍",
+        question:"Which is the largest ocean?",
+        answers:["Atlantic","Indian","Pacific","Arctic"],
+        correct:2,
+        explanation:"The Pacific Ocean is the largest and deepest ocean on Earth."
+    },
+    {
+        emoji:"🔬",
+        question:"What gas do humans need to breathe?",
+        answers:["Oxygen","Carbon dioxide","Hydrogen","Helium"],
+        correct:0,
+        explanation:"Humans need oxygen for respiration and energy production."
+    },
+    {
+        emoji:"💻",
+        question:"What does CPU stand for?",
+        answers:[
+            "Central Processing Unit",
+            "Computer Personal Unit",
+            "Central Program Utility",
+            "Computer Processing Utility"
+        ],
+        correct:0,
+        explanation:"CPU stands for Central Processing Unit, the main processor in a computer."
+    },
+    {
+        emoji:"📚",
+        question:"Which is a prime number?",
+        answers:["9","15","17","21"],
+        correct:2,
+        explanation:"17 is prime because it has exactly two factors: 1 and 17."
+    },
+    {
+        emoji:"⚡",
+        question:"What is the unit of electric current?",
+        answers:["Volt","Watt","Ampere","Ohm"],
+        correct:2,
+        explanation:"Electric current is measured in amperes, often shortened to amps."
+    },
+    {
+        emoji:"📐",
+        question:"What is the area of a rectangle that is 8 cm long and 3 cm wide?",
+        answers:["11 cm²","18 cm²","24 cm²","32 cm²"],
+        correct:2,
+        explanation:"The area of a rectangle is length × width, so 8 × 3 = 24 cm²."
+    },
+    {
+        emoji:"🧪",
+        question:"What is the chemical symbol for water?",
+        answers:["CO₂","H₂O","O₂","NaCl"],
+        correct:1,
+        explanation:"Water contains two hydrogen atoms and one oxygen atom, written as H₂O."
+    },
+    {
+        emoji:"🌡️",
+        question:"What is the boiling point of water at sea level?",
+        answers:["0°C","50°C","100°C","212°C below zero"],
+        correct:2,
+        explanation:"At sea level, water boils at 100 degrees Celsius."
+    },
+    {
+        emoji:"🧬",
+        question:"What molecule carries genetic information?",
+        answers:["DNA","Water","Glucose","Oxygen"],
+        correct:0,
+        explanation:"DNA stores the genetic instructions used by living organisms."
+    },
+    {
+        emoji:"🌙",
+        question:"What force keeps planets in orbit around the Sun?",
+        answers:["Friction","Gravity","Magnetism only","Sound"],
+        correct:1,
+        explanation:"The Sun’s gravity pulls planets into curved paths around it."
+    },
+    {
+        emoji:"📊",
+        question:"What is 25% of 80?",
+        answers:["10","15","20","25"],
+        correct:2,
+        explanation:"Twenty-five percent is one quarter, and one quarter of 80 is 20."
+    },
+    {
+        emoji:"🗣️",
+        question:"Which part of speech describes a noun?",
+        answers:["Adjective","Verb","Conjunction","Pronoun"],
+        correct:0,
+        explanation:"An adjective describes or gives more information about a noun."
+    },
+    {
+        emoji:"🏛️",
+        question:"Which ancient civilization built the pyramids at Giza?",
+        answers:["Romans","Egyptians","Vikings","Aztecs"],
+        correct:1,
+        explanation:"The pyramids at Giza were built by ancient Egyptians."
+    },
+    {
+        emoji:"🔋",
+        question:"What type of energy is stored in a battery?",
+        answers:["Chemical energy","Sound energy","Light energy only","Wind energy"],
+        correct:0,
+        explanation:"A battery stores chemical energy and changes it into electrical energy."
+    },
+    {
+        emoji:"🧮",
+        question:"What is the next number in the pattern 2, 4, 8, 16, ...?",
+        answers:["18","24","30","32"],
+        correct:3,
+        explanation:"Each number is multiplied by 2, so 16 × 2 = 32."
+    },
+    {
+        emoji:"🌳",
+        question:"What process do plants use to make food?",
+        answers:["Digestion","Photosynthesis","Evaporation","Condensation"],
+        correct:1,
+        explanation:"Plants use photosynthesis to make food using light, water, and carbon dioxide."
+    },
+    {
+        emoji:"🧭",
+        question:"Which direction is opposite to north?",
+        answers:["East","West","South","Northeast"],
+        correct:2,
+        explanation:"South is the direction directly opposite north."
+    },
+    {
+        emoji:"💡",
+        question:"Which material is usually a good conductor of electricity?",
+        answers:["Copper","Rubber","Wood","Plastic"],
+        correct:0,
+        explanation:"Copper allows electric current to flow easily, so it is used in many wires."
+    }
+];
+
+const superQuestions = [
+    {
+        emoji:"🧠",
+        question:"What is the square root of 144?",
+        answers:["10","11","12","14"],
+        correct:2,
+        explanation:"12 × 12 equals 144, so the square root of 144 is 12."
+    },
+    {
+        emoji:"💻",
+        question:"Which language is mainly used to structure web pages?",
+        answers:["HTML","Python","C","Java"],
+        correct:0,
+        explanation:"HTML uses elements and tags to structure the content of web pages."
+    },
+    {
+        emoji:"🌐",
+        question:"What does WWW stand for?",
+        answers:[
+            "World Wide Web",
+            "World Web Window",
+            "Wide World Website",
+            "Web World Wide"
+        ],
+        correct:0,
+        explanation:"WWW is short for World Wide Web, the system of linked web pages on the Internet."
+    },
+    {
+        emoji:"🔢",
+        question:"What is 15²?",
+        answers:["125","200","225","250"],
+        correct:2,
+        explanation:"15² means 15 × 15, which equals 225."
+    },
+    {
+        emoji:"⚛️",
+        question:"What is the smallest unit of an element?",
+        answers:["Cell","Atom","Molecule","Tissue"],
+        correct:1,
+        explanation:"An atom is the smallest unit of an element that keeps the element’s properties."
+    },
+    {
+        emoji:"🤖",
+        question:"What does AI stand for?",
+        answers:[
+            "Automatic Internet",
+            "Artificial Intelligence",
+            "Advanced Internet",
+            "Artificial Internet"
+        ],
+        correct:1,
+        explanation:"AI stands for Artificial Intelligence, which involves machines performing tasks that usually require human intelligence."
+    },
+    {
+        emoji:"📊",
+        question:"Which data structure follows FIFO?",
+        answers:[
+            "Stack",
+            "Queue",
+            "Tree",
+            "Graph"
+        ],
+        correct:1,
+        explanation:"FIFO means First In, First Out. A queue removes items in the same order they were added."
+    },
+    {
+        emoji:"📐",
+        question:"What is the derivative of x²?",
+        answers:["x","2x","x²","2"],
+        correct:1,
+        explanation:"Using the power rule, the derivative of x² is 2x."
+    },
+    {
+        emoji:"🧮",
+        question:"What is the value of 2⁵?",
+        answers:["10","16","25","32"],
+        correct:3,
+        explanation:"2⁵ means 2 × 2 × 2 × 2 × 2, which equals 32."
+    },
+    {
+        emoji:"🌌",
+        question:"What is the name of our galaxy?",
+        answers:["Andromeda","Milky Way","Whirlpool","Sombrero"],
+        correct:1,
+        explanation:"Our Solar System is located in the Milky Way galaxy."
+    },
+    {
+        emoji:"⚗️",
+        question:"What is the pH of a neutral solution at room temperature?",
+        answers:["0","5","7","14"],
+        correct:2,
+        explanation:"A neutral solution, such as pure water, has a pH of approximately 7."
+    },
+    {
+        emoji:"🔐",
+        question:"What does encryption do?",
+        answers:[
+            "Deletes every file",
+            "Converts data into a protected form",
+            "Makes a computer faster",
+            "Prints a document"
+        ],
+        correct:1,
+        explanation:"Encryption changes readable data into coded data so unauthorized people cannot easily read it."
+    },
+    {
+        emoji:"📡",
+        question:"What does URL stand for?",
+        answers:[
+            "Uniform Resource Locator",
+            "Universal Reading Link",
+            "User Reference Language",
+            "United Resource List"
+        ],
+        correct:0,
+        explanation:"URL stands for Uniform Resource Locator, the address used to locate a resource on the web."
+    },
+    {
+        emoji:"🧬",
+        question:"Which organelle is known as the powerhouse of the cell?",
+        answers:["Nucleus","Mitochondrion","Ribosome","Cell wall"],
+        correct:1,
+        explanation:"Mitochondria produce much of the usable energy needed by cells."
+    },
+    {
+        emoji:"📈",
+        question:"If a price increases from $50 to $60, what is the percentage increase?",
+        answers:["10%","15%","20%","25%"],
+        correct:2,
+        explanation:"The increase is $10. Since 10 is 20% of 50, the percentage increase is 20%."
+    },
+    {
+        emoji:"🌍",
+        question:"Which layer of Earth is liquid and surrounds the inner core?",
+        answers:["Crust","Mantle","Outer core","Atmosphere"],
+        correct:2,
+        explanation:"Earth’s outer core is a liquid layer surrounding the solid inner core."
+    },
+    {
+        emoji:"🧪",
+        question:"What is the atomic number of carbon?",
+        answers:["4","6","8","12"],
+        correct:1,
+        explanation:"Carbon has six protons, so its atomic number is 6."
+    },
+    {
+        emoji:"🖥️",
+        question:"What is the main purpose of an operating system?",
+        answers:[
+            "To manage computer hardware and software",
+            "To create electricity",
+            "To replace the keyboard",
+            "To increase screen size"
+        ],
+        correct:0,
+        explanation:"An operating system manages hardware, software, files, and interactions with the computer."
+    },
+    {
+        emoji:"📚",
+        question:"What is a metaphor?",
+        answers:[
+            "A direct comparison using “like” or “as”",
+            "A comparison that says one thing is another",
+            "A question with no answer",
+            "A repeated spelling mistake"
+        ],
+        correct:1,
+        explanation:"A metaphor compares two unlike things by saying one thing is another, without using “like” or “as.”"
+    },
+    {
+        emoji:"🔢",
+        question:"What is the greatest common factor of 24 and 36?",
+        answers:["6","8","12","18"],
+        correct:2,
+        explanation:"The factors shared by 24 and 36 include 1, 2, 3, 4, 6, and 12. The greatest is 12."
+    }
+];
+
+function startGame(age) {
+    ageGroup = age;
+    level = 1;
+    score = 0;
+    lives = 3;
+    questionNumber = 0;
+
+    document.getElementById("ageScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    updateInfo();
+    generateQuestion();
+}
+
+function getQuestionSet() {
+    if(ageGroup === 1) {
+        return easyQuestions;
+    }
+
+    if(ageGroup === 2) {
+        return mediumQuestions;
+    }
+
+    if(ageGroup === 3) {
+        return hardQuestions;
+    }
+
+    return superQuestions;
+}
+
+function generateQuestion() {
+    const questions = getQuestionSet();
+
+    currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+
+    document.getElementById("emoji").textContent = currentQuestion.emoji;
+    document.getElementById("question").textContent = currentQuestion.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    document.getElementById("message").textContent = "";
+    document.getElementById("explanation").textContent = "";
+    document.getElementById("nextBtn").classList.add("hidden");
+
+    currentQuestion.answers.forEach((answer,index) => {
+        const button = document.createElement("button");
+
+        button.className = "answer-btn";
+        button.textContent = answer;
+        button.onclick = () => checkAnswer(index, button);
+
+        answersDiv.appendChild(button);
+    });
+
+    updateProgress();
+}
+
+function checkAnswer(selected, button) {
+    const buttons = document.querySelectorAll(".answer-btn");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+    });
+
+    const explanation = document.getElementById("explanation");
+
+    if(selected === currentQuestion.correct) {
+        button.classList.add("correct");
+
+        score += 10 * level;
+
+        document.getElementById("message").textContent =
+            "🎉 Fantastic! Your answer is correct! ⭐";
+
+        explanation.textContent =
+            "✅ Why it is correct: " + currentQuestion.explanation;
+
+        createStars();
+    } else {
+        button.classList.add("wrong");
+
+        lives--;
+
+        const correctButton = buttons[currentQuestion.correct];
+        correctButton.classList.add("correct");
+
+        document.getElementById("message").textContent =
+            "😊 That answer is not correct, but keep learning!";
+
+        explanation.textContent =
+            "❌ Why it is wrong: The correct answer is “" +
+            currentQuestion.answers[currentQuestion.correct] +
+            "”. " + currentQuestion.explanation;
+    }
+
+    updateInfo();
+
+    document.getElementById("nextBtn").classList.remove("hidden");
+
+    if(lives <= 0) {
+        document.getElementById("message").textContent =
+            "💪 You used all your lives. Review the explanation and try again!";
+
+        document.getElementById("nextBtn").textContent =
+            "See Result 🏆";
+    }
+}
+
+function nextQuestion() {
+    if(lives <= 0) {
+        showResult();
+        return;
+    }
+
+    questionNumber++;
+
+    if(questionNumber >= questionsPerLevel) {
+        questionNumber = 0;
+
+        if(level < maxLevel) {
+            level++;
+
+            document.getElementById("message").textContent =
+                "🚀 Level Up! Level " + level + "!";
+        } else {
+            showResult();
+            return;
+        }
+    }
+
+    generateQuestion();
+}
+
+function updateInfo() {
+    document.getElementById("score").textContent = score;
+    document.getElementById("level").textContent = level;
+    document.getElementById("lives").textContent = lives;
+}
+
+function updateProgress() {
+    const percentage = (questionNumber / questionsPerLevel) * 100;
+    document.getElementById("progress").style.width = percentage + "%";
+}
+
+function showResult() {
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    document.getElementById("finalScore").textContent = score;
+
+    let message = "";
+
+    if(score >= 400) {
+        message = "🌟 SUPERSTAR! Your brain is shining!";
+    } else if(score >= 250) {
+        message = "🎉 Amazing work! Keep learning!";
+    } else if(score >= 100) {
+        message = "👏 Great effort! You are improving!";
+    } else {
+        message = "💪 Good try! Practice makes you stronger!";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+    createManyStars();
+}
+
+function createStars() {
+    for(let i = 0; i < 8; i++) {
+        const star = document.createElement("div");
+
+        star.className = "star";
+        star.textContent = "⭐";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 50 + "vh";
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 1200);
+    }
+}
+
+function createManyStars() {
+    for(let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            createStars();
+        }, i * 100);
+    }
+}
+</script>
+
+</body>
+</html>
